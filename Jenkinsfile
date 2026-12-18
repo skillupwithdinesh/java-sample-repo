@@ -1,12 +1,12 @@
 pipeline{
     agent any
     tools {
-        maven 'Maven3.9'
+        maven 'Maven-3.9.9'
     }
     stages{
         stage('Git Checkout'){
         steps{
-            git branch: 'main', credentialsId: 'GithubCredential', url: 'https://github.com/skillupwithdinesh/java-sample-repo.git'
+            git branch: 'main', credentialsId: 'GIT_CREDENTIAL', url: 'https://github.com/skillupwithdinesh/java-sample-repo.git'
         }
         }
         
