@@ -15,6 +15,34 @@ pipeline{
                 sh "mvn clean install"
             }
         }
+
+        stage('Upload to S3') {
+            steps {
+                s3Upload(
+                    profileName: 'aws-s3-publish',
+                    dontWaitForConcurrentBuildCompletion: false,
+                    consoleLogLevel: 'INFO',
+                    pluginFailureResultConstraint: 'FAILURE',
+                    entries: [
+                        [
+                            bucket: 'cdac-java-app/builds/${BUILD_NUMBER}',
+                            sourceFile: 'target/*.jar',
+                            excludedFile: '',
+                            selectedRegion: 'us-east-1',
+                            storageClass: 'STANDARD',
+                            noUploadOnFailure: true,
+                            uploadFromSlave: true,
+                            managedArtifacts: false,
+                            useServerSideEncryption: false,
+                            flatten: true,
+                            gzipFiles: false,
+                            keepForever: false,
+                            showDirectlyInBrowser: false
+                        ]
+                    ]
+                )
+            }
+        }
         
     }
 }
