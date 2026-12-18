@@ -21,8 +21,10 @@ pipeline{
                 s3Upload(
                     profileName: 'aws-s3-publish',
                     dontWaitForConcurrentBuildCompletion: false,
+                    dontSetBuildResultOnFailure: false,
                     consoleLogLevel: 'INFO',
                     pluginFailureResultConstraint: 'FAILURE',
+                    userMetadata: [],
                     entries: [
                         [
                             bucket: 'cdac-java-app/builds/${BUILD_NUMBER}',
